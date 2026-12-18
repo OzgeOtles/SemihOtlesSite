@@ -264,7 +264,7 @@
         }
 
         function formatItem(itemText) {
-          const match = itemText.match(/^((?:A|B)\.[A-ZİÖÜÇŞĞ]+\.?\d*\.?|C\.K\.\d+\.)\s*(.*)$/i);
+          const match = itemText.match(/^((?:A|B)\.[A-ZİÖÜÇŞĞ]+\.?\d*\.?|C\.?K\.\d+\.)\s*(.*)$/i);
           if (!match) {
             return escapeHtml(itemText);
           }
@@ -335,7 +335,7 @@
               continue;
             }
 
-            const isItemStart = /^(?:A|B)\.[A-ZİÖÜÇŞĞ]+\.\d+\.|^C\.K\.\d+\./i.test(line);
+            const isItemStart = /^(?:A|B)\.[A-ZİÖÜÇŞĞ]+\.\d+\.|^C\.?K\.\d+\./i.test(line);
             if (isItemStart) {
               if (!currentSection) {
                 startSection("A. ARAŞTIRMALAR");
